@@ -1,9 +1,7 @@
-const $ = (selector, parent = document) => parent.querySelector(selector);
-const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
-
-const courses = {
+export const courses = {
   java: {
     icon: 'J', accent: 'java-accent', label: 'Java full stack', title: 'Java Full Stack Developer', duration: '24 weeks', level: 'Beginner friendly',
+    category: 'full-stack', format: 'Beginner friendly', searchTerms: 'java full stack developer spring boot rest api databases frontend ai applications',
     description: 'Master Java, Spring Boot, REST APIs, databases, frontend development and AI applications.',
     modules: [
       { title: 'Module 1', name: 'Core Java Essentials', description: 'Syntax, OOP, collections, exceptions and Java 8', units: ['Java platform: JDK, JRE and JVM','Project setup and your first Java program','Variables, data types and type casting','Operators, expressions and user input','Conditions, loops and control flow','Methods, parameters and method overloading','Arrays, strings and common utility classes','Classes, objects, constructors and encapsulation','Inheritance, polymorphism and abstraction','Interfaces, packages and access modifiers','Collections: List, Set, Map and iterators','Exceptions, lambdas, streams and Optional'] },
@@ -15,6 +13,7 @@ const courses = {
   },
   python: {
     icon: 'Py', accent: 'python-accent', label: 'Python full stack', title: 'Python Full Stack Developer', duration: '22 weeks', level: 'Beginner friendly',
+    category: 'full-stack', format: 'Project based', searchTerms: 'python full stack developer django rest api databases ai powered application development',
     description: 'Learn Python, Django, REST APIs, databases and AI-powered application development.',
     modules: [
       {
@@ -99,6 +98,7 @@ const courses = {
   },
   testing: {
     icon: '✓', accent: 'testing-accent', label: 'Automation', title: 'Automation Testing', duration: '16 weeks', level: 'Intermediate',
+    category: 'testing', format: 'Hands-on labs', searchTerms: 'automation testing modern web api automation selenium playwright frameworks',
     description: 'Learn modern web and API automation with practical frameworks and real testing workflows.',
     modules: [
       {
@@ -177,6 +177,7 @@ const courses = {
   },
   ai: {
     icon: 'AI', accent: 'ai-accent', label: 'AI development', title: 'AI Application Development', duration: '18 weeks', level: 'Intermediate',
+    category: 'ai', format: 'Portfolio projects', searchTerms: 'ai application development practical applications chatbots java python artificial intelligence',
     description: 'Build practical AI applications and chatbots using Java or Python with modern tools.',
     modules: [
       {
@@ -259,95 +260,3 @@ const courses = {
     ]
   }
 };
-
-const params = new URLSearchParams(window.location.search);
-const courseKey = courses[params.get('course')] ? params.get('course') : 'java';
-const course = courses[courseKey];
-const moduleList = $('#module-list');
-
-document.title = `${course.title} — EduMall`;
-$('#breadcrumb-course').textContent = course.title;
-$('#detail-label').textContent = course.label;
-$('#detail-title').textContent = course.title;
-$('#detail-description').textContent = course.description;
-$('#detail-duration').textContent = course.duration;
-$('#detail-level').textContent = course.level;
-const detailIcon = $('#detail-icon');
-detailIcon.textContent = course.icon;
-detailIcon.className = `detail-course-icon ${course.accent}`;
-
-function closeOpenModules(except) {
-  $$('.module-toggle[aria-expanded="true"]', moduleList).forEach((toggle) => {
-    if (toggle === except) return;
-    toggle.setAttribute('aria-expanded', 'false');
-    $(`#${toggle.getAttribute('aria-controls')}`, moduleList).hidden = true;
-  });
-}
-
-function renderModules() {
-  if (!course.modules.length) {
-    $('#module-count').hidden = true;
-    $('#curriculum-empty').hidden = false;
-    return;
-  }
-
-  $('#module-count').textContent = `${course.modules.length} modules`;
-  course.modules.forEach((module, index) => {
-    const item = document.createElement('article');
-    const panelId = `module-panel-${index + 1}`;
-    item.className = 'module-item';
-    item.innerHTML = `
-      <button class="module-toggle" type="button" aria-expanded="false" aria-controls="${panelId}">
-        <span class="module-badge">${module.title}</span>
-        <span class="module-title"><strong>${module.name}</strong><small>${module.description}</small></span>
-        <span class="unit-count">${module.units.length} units</span>
-        <span class="module-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="module-panel" id="${panelId}" hidden>
-        <ul>${module.units.map((unit) => `<li><span aria-hidden="true">✓</span>${unit}</li>`).join('')}</ul>
-      </div>`;
-    const toggle = $('.module-toggle', item);
-    const panel = $('.module-panel', item);
-    toggle.addEventListener('click', () => {
-      const willOpen = toggle.getAttribute('aria-expanded') === 'false';
-      closeOpenModules(toggle);
-      toggle.setAttribute('aria-expanded', String(willOpen));
-      panel.hidden = !willOpen;
-    });
-    moduleList.append(item);
-  });
-
-  const requestedModule = Number(params.get('module'));
-  if (Number.isInteger(requestedModule) && requestedModule > 0) {
-    $$('.module-toggle')[requestedModule - 1]?.click();
-  }
-}
-
-renderModules();
-
-const mobileToggle = $('.mobile-toggle');
-const navLinks = $('#nav-links');
-mobileToggle.addEventListener('click', () => {
-  const open = mobileToggle.getAttribute('aria-expanded') === 'true';
-  mobileToggle.setAttribute('aria-expanded', String(!open));
-  mobileToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-  navLinks.classList.toggle('open', !open);
-});
-
-$('#detail-search').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const term = $('#search').value.trim();
-  window.location.href = term ? `courses.html?q=${encodeURIComponent(term)}` : 'courses.html';
-});
-
-let toastTimer;
-$$('.socials a').forEach((link) => link.addEventListener('click', (event) => {
-  event.preventDefault();
-  const toast = $('#toast');
-  toast.textContent = 'This demo link is ready for your social profile.';
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-}));
-
-$('#year').textContent = new Date().getFullYear();
