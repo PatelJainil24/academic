@@ -1,5 +1,23 @@
-import { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { courses } from '../data/courses.js';
+
+const courseCategories = [
+  {
+    id: 'software',
+    title: 'Software Development',
+    icon: '</>',
+    courseIds: ['java', 'python'],
+    courseTitles: ['Full Stack Java Development with AI', 'Full Stack Python Development with AI'],
+  },
+  {
+    id: 'testing',
+    title: 'Testing & Automation',
+    icon: '✓',
+    courseIds: ['testing'],
+    courseTitles: ['Software Testing Course'],
+  },
+];
 
 function Brand({ home = false }) {
   return (
@@ -37,24 +55,37 @@ function SocialLinks({ onToast }) {
   );
 }
 
-export function SiteHeader({ activePage, onToast, courseSearch, onCourseSearchChange }) {
+export function SiteHeader({ activePage, onToast }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const searchInput = useRef(null);
-  const navigate = useNavigate();
-  const searchValue = activePage === 'courses' ? courseSearch : search;
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(courseCategories[0].id);
+  const coursesMenuRef = useRef(null);
+  const location = useLocation();
+  const activeCategory = courseCategories.find(({ id }) => id === selectedCategory);
 
-  function submitSearch(event) {
-    event.preventDefault();
-    const term = searchValue.trim();
-    if (!term && activePage === 'home') {
-      searchInput.current?.focus();
-      onToast('Type a skill or course to begin searching.');
-      return;
-    }
-    navigate(term ? `/courses?q=${encodeURIComponent(term)}` : '/courses');
+  useEffect(() => {
+    setCoursesOpen(false);
     setMenuOpen(false);
-  }
+  }, [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    if (!coursesOpen) return undefined;
+
+    function closeOnOutsideClick(event) {
+      if (!coursesMenuRef.current?.contains(event.target)) setCoursesOpen(false);
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setCoursesOpen(false);
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [coursesOpen]);
 
   return (
     <header className="site-header" id={activePage === 'home' ? 'top' : undefined}>
@@ -82,38 +113,103 @@ export function SiteHeader({ activePage, onToast, courseSearch, onCourseSearchCh
       <nav className="navbar" aria-label="Main navigation">
         <div className="container nav-inner">
           <Brand home />
-          <form className="nav-search" role="search" onSubmit={submitSearch}>
-            <label className="sr-only" htmlFor="site-search">Search courses</label>
-            <input
-              ref={searchInput}
-              id="site-search"
-              name="q"
-              type="search"
-              placeholder="Search courses..."
-              autoComplete="off"
-              value={searchValue}
-              onChange={(event) => {
-                if (activePage === 'courses') onCourseSearchChange(event.target.value);
-                else setSearch(event.target.value);
-              }}
-            />
-            <button type="submit" aria-label="Submit search">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-            </button>
-          </form>
           <button
             className="mobile-toggle"
             type="button"
             aria-expanded={menuOpen}
             aria-controls="nav-links"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setMenuOpen((open) => !open);
+              setCoursesOpen(false);
+            }}
           >
             <span /><span /><span />
           </button>
           <div className={`nav-links${menuOpen ? ' open' : ''}`} id="nav-links">
             <Link className={activePage === 'home' ? 'active' : ''} to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-            <Link className={activePage === 'courses' || activePage === 'details' ? 'active' : ''} to="/courses" onClick={() => setMenuOpen(false)}>Courses</Link>
+            <div
+              className="courses-nav-item"
+              ref={coursesMenuRef}
+              onMouseEnter={() => setCoursesOpen(true)}
+              onMouseLeave={() => setCoursesOpen(false)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setCoursesOpen(false);
+              }}
+            >
+              <button
+                className={`courses-nav-trigger${activePage === 'courses' || activePage === 'details' ? ' active' : ''}${coursesOpen ? ' expanded' : ''}`}
+                type="button"
+                aria-expanded={coursesOpen}
+                aria-controls="courses-mega-menu"
+                onClick={() => setCoursesOpen(true)}
+              >
+                Courses <span className="courses-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div
+                className={`courses-mega-menu${coursesOpen ? ' open' : ''}`}
+                id="courses-mega-menu"
+                aria-hidden={!coursesOpen}
+                inert={!coursesOpen}
+              >
+                <div className="mega-menu-categories" aria-label="Course categories">
+                  {courseCategories.map((category) => (
+                    <button
+                      className={`mega-category${selectedCategory === category.id ? ' active' : ''}`}
+                      type="button"
+                      key={category.id}
+                      aria-pressed={selectedCategory === category.id}
+                      onMouseEnter={() => setSelectedCategory(category.id)}
+                      onFocus={() => setSelectedCategory(category.id)}
+                      onClick={() => setSelectedCategory(category.id)}
+                    >
+                      <span className="mega-category-icon" aria-hidden="true">{category.icon}</span>
+                      <span className="mega-category-copy">
+                        <strong>{category.title}</strong>
+                        <small>{category.courseIds.length} {category.courseIds.length === 1 ? 'course' : 'courses'}</small>
+                      </span>
+                      <span className="mega-category-arrow" aria-hidden="true">›</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mega-menu-content">
+                  <p className="mega-menu-eyebrow">{activeCategory.title} courses</p>
+                  <div className="mega-course-list">
+                    {activeCategory.courseIds.map((courseId, index) => {
+                      const course = courses[courseId];
+                      return (
+                        <Link
+                          className="mega-course-card"
+                          to={`/course-details?course=${courseId}`}
+                          key={courseId}
+                          onClick={() => {
+                            setCoursesOpen(false);
+                            setMenuOpen(false);
+                          }}
+                        >
+                          <span className={`mega-course-icon ${course.accent}`} aria-hidden="true">{course.icon}</span>
+                          <span className="mega-course-copy">
+                            <strong>{activeCategory.courseTitles[index]}</strong>
+                            <small>{course.duration} <span aria-hidden="true">·</span> {course.level}</small>
+                          </span>
+                          <span className="mega-course-arrow" aria-hidden="true">→</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                  <Link
+                    className="mega-menu-all"
+                    to="/courses"
+                    onClick={() => {
+                      setCoursesOpen(false);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    Explore all courses <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
             <Link to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
           </div>
         </div>

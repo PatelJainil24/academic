@@ -5,7 +5,7 @@ import HomePage from './pages/HomePage.jsx';
 import CoursesPage from './pages/CoursesPage.jsx';
 import CourseDetailsPage from './pages/CourseDetailsPage.jsx';
 
-function PageShell({ page, showToast, courseSearch, onCourseSearchChange, children }) {
+function PageShell({ page, showToast, children }) {
   const skipLink = page === 'home'
     ? ['#main', 'Skip to content']
     : page === 'courses'
@@ -15,7 +15,7 @@ function PageShell({ page, showToast, courseSearch, onCourseSearchChange, childr
   return (
     <>
       <a className="skip-link" href={skipLink[0]}>{skipLink[1]}</a>
-      <SiteHeader activePage={page} onToast={showToast} courseSearch={courseSearch} onCourseSearchChange={onCourseSearchChange} />
+      <SiteHeader activePage={page} onToast={showToast} />
       {children}
       <SiteFooter variant={page} onToast={showToast} />
     </>
@@ -51,9 +51,9 @@ export default function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<PageShell page="home" showToast={showToast} courseSearch={courseSearch} onCourseSearchChange={setCourseSearch}><HomePage showToast={showToast} /></PageShell>} />
-        <Route path="/courses" element={<PageShell page="courses" showToast={showToast} courseSearch={courseSearch} onCourseSearchChange={setCourseSearch}><CoursesPage search={courseSearch} setSearch={setCourseSearch} /></PageShell>} />
-        <Route path="/course-details" element={<PageShell page="details" showToast={showToast} courseSearch={courseSearch} onCourseSearchChange={setCourseSearch}><CourseDetailsPage /></PageShell>} />
+        <Route path="/" element={<PageShell page="home" showToast={showToast}><HomePage showToast={showToast} /></PageShell>} />
+        <Route path="/courses" element={<PageShell page="courses" showToast={showToast}><CoursesPage search={courseSearch} setSearch={setCourseSearch} /></PageShell>} />
+        <Route path="/course-details" element={<PageShell page="details" showToast={showToast}><CourseDetailsPage /></PageShell>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toast message={toastMessage} />
