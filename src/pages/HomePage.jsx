@@ -193,8 +193,8 @@ export default function HomePage({ showToast }) {
       )}
       {modal === 'inquiry' && (
         <Modal className="inquiry-modal" labelId="inquiry-modal-title" onClose={closeModal}>
-          <h2 id="inquiry-modal-title">Book your visit</h2>
-          <p>Tour our Sama, Vadodara center, meet a career advisor, and book a free demo.</p>
+          <h2 id="inquiry-modal-title">Inquire</h2>
+          <p>Expert course counselling • Fee structure • Live demo — callback in 15 mins.</p>
           <form className="inquiry-form" onSubmit={submitInquiry}>
             <label htmlFor="inquiry-name">Your name</label>
             <input id="inquiry-name" name="name" type="text" placeholder="e.g. Rohan Patel" autoComplete="name" required value={inquiry.name} onChange={(event) => setInquiry({ ...inquiry, name: event.target.value })} />
