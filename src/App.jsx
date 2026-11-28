@@ -4,13 +4,16 @@ import { SiteFooter, SiteHeader, Toast } from './components/SiteLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CoursesPage from './pages/CoursesPage.jsx';
 import CourseDetailsPage from './pages/CourseDetailsPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 
 function PageShell({ page, showToast, children }) {
   const skipLink = page === 'home'
     ? ['#main', 'Skip to content']
     : page === 'courses'
       ? ['#catalog', 'Skip to courses']
-      : ['#curriculum', 'Skip to curriculum'];
+      : page === 'contact'
+        ? ['#contact-main', 'Skip to contact content']
+        : ['#curriculum', 'Skip to curriculum'];
 
   return (
     <>
@@ -54,6 +57,7 @@ export default function App() {
         <Route path="/" element={<PageShell page="home" showToast={showToast}><HomePage showToast={showToast} /></PageShell>} />
         <Route path="/courses" element={<PageShell page="courses" showToast={showToast}><CoursesPage search={courseSearch} setSearch={setCourseSearch} /></PageShell>} />
         <Route path="/course-details" element={<PageShell page="details" showToast={showToast}><CourseDetailsPage /></PageShell>} />
+        <Route path="/contact" element={<PageShell page="contact" showToast={showToast}><ContactPage showToast={showToast} /></PageShell>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toast message={toastMessage} />

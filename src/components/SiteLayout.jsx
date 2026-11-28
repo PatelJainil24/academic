@@ -1,23 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { courses } from '../data/courses.js';
-
-const courseCategories = [
-  {
-    id: 'software',
-    title: 'Software Development',
-    icon: '</>',
-    courseIds: ['java', 'python'],
-    courseTitles: ['Full Stack Java Development with AI', 'Full Stack Python Development with AI'],
-  },
-  {
-    id: 'testing',
-    title: 'Testing & Automation',
-    icon: '✓',
-    courseIds: ['testing'],
-    courseTitles: ['Software Testing Course'],
-  },
-];
+import { courseCategories, courses } from '../data/courses.js';
 
 function Brand({ home = false }) {
   return (
@@ -211,6 +194,7 @@ export function SiteHeader({ activePage, onToast }) {
               </div>
             </div>
             <Link to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
+            <Link className={activePage === 'contact' ? 'active' : ''} to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
           <div className="nav-actions">
             <a className="nav-phone" href="tel:+919737483040" aria-label="Call TOPS Technologies at +91 97374 83040">

@@ -1,3 +1,20 @@
+export const courseCategories = [
+  {
+    id: 'software',
+    title: 'Software Development',
+    icon: '</>',
+    courseIds: ['java', 'python'],
+    courseTitles: ['Full Stack Java Development with AI', 'Full Stack Python Development with AI'],
+  },
+  {
+    id: 'testing',
+    title: 'Testing & Automation',
+    icon: '✓',
+    courseIds: ['testing'],
+    courseTitles: ['Software Testing Course'],
+  },
+];
+
 export const courses = {
   java: {
     icon: 'J', accent: 'java-accent', label: 'Java full stack', title: 'Java Full Stack Developer', duration: '24 weeks', level: 'Beginner friendly',
