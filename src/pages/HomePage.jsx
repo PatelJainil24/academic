@@ -225,7 +225,7 @@ export default function HomePage({ showToast }) {
               <h1 id="hero-title">Build Your Skills. <span>Shape Your Future.</span></h1>
               <p className="hero-intro">Learn from industry experts, gain hands-on experience, and master the latest technologies to launch your career in IT.</p>
               <div className="hero-actions">
-                <a className="detail-whatsapp" href="https://wa.me/919737483040" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                <a className="detail-whatsapp" href="https://wa.me/919723170823" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
                 <Link className="detail-inquire" to="/?inquire=1">Free Demo Class</Link>
               </div>
               <div className="learner-proof">

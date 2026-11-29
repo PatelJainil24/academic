@@ -4,7 +4,7 @@ import { courses } from '../data/courses.js';
 
 const contactPhone = '+919723170678';
 const contactPhoneDisplay = '+91 97231 70678';
-const whatsappNumber = '919723170678';
+const whatsappNumber = '919723170823';
 const contactEmail = 'hello@edumall.com';
 const contactAddress = 'Sama, Vadodara, Gujarat';
 const counselorHours = 'Monday–Saturday · 9:00 AM–7:00 PM IST';
