@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courses } from '../data/courses.js';
+import { whatsappUrl } from '../data/whatsapp.js';
 
 const contactPhone = '+919723170678';
 const contactPhoneDisplay = '+91 97231 70678';
-const whatsappNumber = '919723170823';
 const contactEmail = 'hello@edumall.com';
 const contactAddress = 'Sama, Vadodara, Gujarat';
 const counselorHours = 'Monday–Saturday · 9:00 AM–7:00 PM IST';
@@ -289,7 +289,7 @@ export default function ContactPage({ showToast }) {
               <a className="button button-primary" href={`tel:${contactPhone}`}>Call Us</a>
               <a
                 className="detail-whatsapp"
-                href={`https://wa.me/${whatsappNumber}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

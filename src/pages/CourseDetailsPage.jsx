@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { courses } from '../data/courses.js';
+import { whatsappUrl } from '../data/whatsapp.js';
 import aaravImage from '../../assets/student-aarav.png';
 import nehaImage from '../../assets/student-neha.png';
 
@@ -63,7 +64,7 @@ export default function CourseDetailsPage() {
                   <span><b>✓</b> Lifetime access</span>
                 </div>
                 <div className="detail-actions">
-                  <a className="detail-whatsapp" href="https://wa.me/919723170823" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                  <a className="detail-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
                   <Link className="detail-inquire" to="/?inquire=1">Free Demo class</Link>
                 </div>
                 <p className="detail-schedule"><strong>{course.duration}</strong> · Live classes · Weekday + Weekend · Placement guidance</p>
@@ -143,7 +144,7 @@ export default function CourseDetailsPage() {
               )}
               <div className="curriculum-actions">
                 <button className="curriculum-download" type="button" onClick={downloadSyllabus}>Download syllabus</button>
-                <a className="curriculum-whatsapp" href="https://wa.me/919723170823?text=I%20want%20the%20full%20syllabus" target="_blank" rel="noopener noreferrer">Get full syllabus on WhatsApp</a>
+                <a className="curriculum-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Get full syllabus on WhatsApp</a>
                 <Link className="curriculum-inquire" to="/?inquire=1">Free Demo class</Link>
               </div>
             </div>
