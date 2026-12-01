@@ -274,8 +274,8 @@ export default function HomePage({ showToast }) {
               <span className="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
               </span>
-              <h2>Placement Support</h2>
-              <p>Resume building, mock interviews and job assistance.</p>
+              <h2>Job Assistance</h2>
+              <p>Resume building, mock interviews, and career guidance.</p>
             </article>
             <article className="feature-card">
               <span className="feature-icon" aria-hidden="true">
@@ -352,26 +352,6 @@ export default function HomePage({ showToast }) {
                 <h3>Career &amp; Placement Support</h3>
                 <p>From resume building to mock interviews, we offer complete career guidance with placement assistance.</p>
               </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="section why-section" id="about">
-          <div className="container why-grid">
-            <div className="why-art" aria-hidden="true">
-              <div className="art-card art-main"><span>98%</span><small>Completion rate</small><i /></div>
-              <div className="art-card art-small">✓<small>New skill unlocked</small></div>
-            </div>
-            <div className="why-copy">
-              <p className="eyebrow">Learn your way</p>
-              <h2>Everything you need to reach your goals</h2>
-              <p>Practical courses, clear milestones, and expert support keep your learning moving forward.</p>
-              <ul>
-                <li><span>✓</span><div><strong>Expert-led courses</strong><p>Learn proven methods directly from industry specialists.</p></div></li>
-                <li><span>✓</span><div><strong>Flexible learning</strong><p>Study at your own pace, on any device, wherever you are.</p></div></li>
-                <li><span>✓</span><div><strong>Recognized certificates</strong><p>Showcase each completed skill with a shareable credential.</p></div></li>
-              </ul>
-              <a className="button button-dark" href="#register">Start learning free <span>→</span></a>
             </div>
           </div>
         </section>
