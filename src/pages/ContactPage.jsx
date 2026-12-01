@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: 'Where is the in-person training center?',
-    answer: `Our in-person center is in ${contactAddress}. Use the Visit Us card for directions.`,
+    answer: `Our in-person center is in ${contactAddress}. Contact our team for directions.`,
   },
 ];
 
@@ -139,17 +139,6 @@ export default function ContactPage({ showToast }) {
               <strong>9:00 AM–7:00 PM</strong>
               <small>Monday to Saturday · IST</small>
             </article>
-            <a
-              className="contact-quick-card"
-              href="https://www.google.com/maps/search/?api=1&query=Sama+Vadodara+Gujarat"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-icon"><ContactIcon name="location" /></span>
-              <h3>Visit Us</h3>
-              <strong>Sama, Vadodara</strong>
-              <small>Gujarat, India · Get directions</small>
-            </a>
           </div>
         </div>
       </section>

@@ -557,7 +557,7 @@ footer { color: #b7c4d2; background: #051c34; }.footer-inner { min-height: 120px
 .contact-section-heading { margin: 0 auto 38px; text-align: center; }
 .contact-section-heading h2, .contact-message-copy h2 { margin: 0; color: #10233f; font: 800 clamp(32px, 4vw, 44px)/1.2 Manrope, sans-serif; letter-spacing: -1.5px; }
 .contact-section-heading > p:last-child { margin: 11px 0 0; color: #64748b; font-size: 15px; }
-.contact-quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+.contact-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .contact-quick-card { min-width: 0; min-height: 214px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 23px 16px; color: #172b45; background: #fff; border: 1px solid #dfe7f1; border-radius: 16px; box-shadow: 0 7px 22px rgba(20,45,75,.05); text-align: center; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .contact-quick-card:hover { border-color: #b7cfee; box-shadow: 0 13px 28px rgba(20,63,110,.1); transform: translateY(-3px); }
 .contact-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; color: #1d63ed; background: #e6f0fa; border-radius: 14px; }
