@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { courseCategories, courses } from '../data/courses.js';
+import javaImage from '../../assets/java.png';
+import pythonImage from '../../assets/python.png';
+import testingImage from '../../assets/test.png';
 
 function Brand({ home = false }) {
   return (
@@ -170,7 +173,11 @@ export function SiteHeader({ activePage, onToast }) {
                             setMenuOpen(false);
                           }}
                         >
-                          <span className={`mega-course-icon ${course.accent}`} aria-hidden="true">{course.icon}</span>
+                          <span className={`mega-course-icon ${course.accent}`} aria-hidden="true">
+                            {courseId === 'java' && <img src={javaImage} alt="" />}
+                            {courseId === 'python' && <img src={pythonImage} alt="" />}
+                            {courseId === 'testing' && <img src={testingImage} alt="" />}
+                          </span>
                           <span className="mega-course-copy">
                             <strong>{activeCategory.courseTitles[index]}</strong>
                             <small>{course.duration} <span aria-hidden="true">·</span> {course.level}</small>
@@ -193,7 +200,6 @@ export function SiteHeader({ activePage, onToast }) {
                 </div>
               </div>
             </div>
-            <Link to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
             <Link className={activePage === 'contact' ? 'active' : ''} to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
           </div>
           <div className="nav-actions">

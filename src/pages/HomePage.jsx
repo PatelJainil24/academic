@@ -179,7 +179,6 @@ function CourseCategoryIcon({ categoryId }) {
 
 export default function HomePage({ showToast }) {
   const [modal, setModal] = useState(null);
-  const [email, setEmail] = useState('');
   const [inquiry, setInquiry] = useState({ name: '', email: '', phone: '', message: '' });
   const [openFaq, setOpenFaq] = useState(0);
   const [searchParams] = useSearchParams();
@@ -210,12 +209,6 @@ export default function HomePage({ showToast }) {
     showToast(`Thanks, ${inquiry.name.trim()}! A career advisor will contact you shortly.`);
   }
 
-  function submitEmail(event) {
-    event.preventDefault();
-    showToast('Welcome to EduMall — check your inbox to continue!');
-    setEmail('');
-  }
-
   return (
     <>
       <main id="main">
@@ -240,16 +233,6 @@ export default function HomePage({ showToast }) {
               <div className="orbit orbit-one" />
               <div className="orbit orbit-two" />
               <img src={instructorImage} alt="Smiling EduMall instructor in a navy shirt" width="1024" height="1536" />
-              <div className="floating-card rating-card">
-                <span className="card-icon">★</span>
-                <p><strong>4.9</strong><small>Course rating</small></p>
-              </div>
-              <div className="floating-card students-card">
-                <span className="card-icon card-icon-blue">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                </span>
-                <p><strong>120K</strong><small>Active students</small></p>
-              </div>
             </div>
           </div>
         </section>
@@ -389,21 +372,10 @@ export default function HomePage({ showToast }) {
           </div>
         </section>
 
-        <section className="inquiry-section" aria-labelledby="inquiry-title">
+        <section className="inquiry-section" id="register" aria-labelledby="inquiry-title">
           <div className="container inquiry-inner">
             <h2 id="inquiry-title">Learn skills that hiring partners across India are actively recruiting for — every single day.</h2>
             <button className="button button-dark" type="button" onClick={(event) => openModal('inquiry', event.currentTarget)}>Inquire Now</button>
-          </div>
-        </section>
-
-        <section className="cta-section" id="register">
-          <div className="container cta-inner">
-            <div><p className="eyebrow">Ready to grow?</p><h2>Start learning today.</h2><p>Join thousands of learners building tomorrow's skills.</p></div>
-            <form className="email-form" onSubmit={submitEmail}>
-              <label className="sr-only" htmlFor="email">Email address</label>
-              <input id="email" type="email" placeholder="Enter your email address" required value={email} onChange={(event) => setEmail(event.target.value)} />
-              <button className="button button-primary" type="submit">Get started</button>
-            </form>
           </div>
         </section>
 

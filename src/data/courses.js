@@ -17,7 +17,7 @@ export const courseCategories = [
 
 export const courses = {
   java: {
-    icon: 'J', accent: 'java-accent', label: 'Java full stack', title: 'Java Full Stack Developer', duration: '24 weeks', level: 'Beginner friendly',
+    icon: 'J', accent: 'java-accent', label: 'MASTER JAVA ECOSYSTEM', title: 'Java Full Stack Developer', duration: '24 weeks', level: 'Beginner friendly', techStack: ['Spring Boot', 'React', 'MySQL', 'AWS', 'AI Tools'],
     category: 'full-stack', format: 'Beginner friendly', searchTerms: 'java full stack developer spring boot rest api databases frontend ai applications',
     description: 'Master Java, Spring Boot, REST APIs, databases, frontend development and AI applications.',
     modules: [
@@ -29,7 +29,7 @@ export const courses = {
     ]
   },
   python: {
-    icon: 'Py', accent: 'python-accent', label: 'Python full stack', title: 'Python Full Stack Developer', duration: '22 weeks', level: 'Beginner friendly',
+    icon: 'Py', accent: 'python-accent', label: 'MASTER PYTHON & DJANGO', title: 'Python Full Stack', duration: '22 weeks', level: 'Beginner friendly', techStack: ['Django', 'React', 'PostgreSQL', 'GCP', 'LLMs'],
     category: 'full-stack', format: 'Project based', searchTerms: 'python full stack developer django rest api databases ai powered application development',
     description: 'Learn Python, Django, REST APIs, databases and AI-powered application development.',
     modules: [
@@ -114,7 +114,7 @@ export const courses = {
     ]
   },
   testing: {
-    icon: '✓', accent: 'testing-accent', label: 'Automation', title: 'Automation Testing', duration: '16 weeks', level: 'Intermediate',
+    icon: '✓', accent: 'testing-accent', label: 'QUALITY ASSURANCE', title: 'Automation Testing', duration: '16 weeks', level: 'Intermediate', techStack: ['Selenium', 'Java', 'Playwright', 'Git', 'CI/CD'],
     category: 'testing', format: 'Hands-on labs', searchTerms: 'automation testing modern web api automation selenium playwright frameworks',
     description: 'Learn modern web and API automation with practical frameworks and real testing workflows.',
     modules: [
@@ -193,7 +193,7 @@ export const courses = {
     ]
   },
   ai: {
-    icon: 'AI', accent: 'ai-accent', label: 'AI development', title: 'AI Application Development', duration: '18 weeks', level: 'Intermediate',
+    icon: 'AI', accent: 'ai-accent', label: 'AI DEVELOPMENT', title: 'AI Application Development', duration: '18 weeks', level: 'Intermediate', techStack: ['Gemini', 'OpenAI', 'Python', 'Java', 'LLMs'],
     category: 'ai', format: 'Portfolio projects', searchTerms: 'ai application development practical applications chatbots java python artificial intelligence',
     description: 'Build practical AI applications and chatbots using Java or Python with modern tools.',
     modules: [

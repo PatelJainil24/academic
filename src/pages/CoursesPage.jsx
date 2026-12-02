@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courses } from '../data/courses.js';
+import javaImage from '../../assets/java.png';
+import pythonImage from '../../assets/python.png';
+import testingImage from '../../assets/test.png';
 
 const filters = [
   ['all', 'All'],
   ['full-stack', 'Full Stack'],
   ['testing', 'Testing'],
-  ['ai', 'AI'],
 ];
 
 export default function CoursesPage({ search, setSearch }) {
@@ -20,6 +22,7 @@ export default function CoursesPage({ search, setSearch }) {
   const visibleCourses = useMemo(() => Object.entries(courses).filter(([, course]) => {
     const matchesCategory = category === 'all' || course.category === category;
     const matchesSearch = !search.trim() || course.searchTerms.includes(search.trim().toLowerCase());
+    if (matchesSearch && category === 'all') return course.category !== 'ai';
     return matchesCategory && matchesSearch;
   }), [category, search]);
 
@@ -31,17 +34,6 @@ export default function CoursesPage({ search, setSearch }) {
   return (
     <>
       <main>
-        <section className="catalog-hero">
-          <div className="container catalog-hero-inner">
-            <div>
-              <p className="eyebrow">Build job-ready skills</p>
-              <h1>Explore our courses</h1>
-              <p>Choose a learning path and start building practical, industry-focused skills today.</p>
-            </div>
-            <div className="catalog-count"><strong>4</strong><span>career-focused<br />courses</span></div>
-          </div>
-        </section>
-
         <section className="catalog-section" id="catalog" ref={catalogRef} aria-labelledby="catalog-title">
           <div className="container">
             <div className="catalog-toolbar">
@@ -58,12 +50,22 @@ export default function CoursesPage({ search, setSearch }) {
 
             <div className="catalog-grid">
               {visibleCourses.map(([id, course]) => (
-                <article className="catalog-card" data-category={course.category} data-search={course.searchTerms} key={id}>
-                  <div className={`catalog-card-accent ${course.accent}`}><span>{course.icon}</span></div>
+                <article className={`catalog-card${['java', 'python', 'testing'].includes(id) ? ' compact-course-card' : ''}`} data-category={course.category} data-search={course.searchTerms} key={id}>
+                  <div className={`catalog-card-accent ${course.accent}`}>
+                    <span className={['java', 'python', 'testing'].includes(id) ? 'course-image-icon' : ''}>
+                      {id === 'java' && <img src={javaImage} alt="Java" />}
+                      {id === 'python' && <img src={pythonImage} alt="Python" />}
+                      {id === 'testing' && <img src={testingImage} alt="Automation Testing" />}
+                      {!['java', 'python', 'testing'].includes(id) && course.icon}
+                    </span>
+                  </div>
                   <div className="catalog-card-content">
                     <p className="catalog-label">{course.label}</p>
                     <h3>{course.title}</h3>
                     <p>{course.description}</p>
+                    <ul className="catalog-tech-stack" aria-label="Technology stack">
+                      {course.techStack?.slice(0, ['java', 'python', 'testing'].includes(id) ? 4 : undefined).map((tech) => <li key={tech}>{tech}</li>)}
+                    </ul>
                     <ul><li>{course.duration}</li><li>{course.format}</li></ul>
                     <Link className="button button-primary view-course" to={`/course-details?course=${id}`}>View Details <span>→</span></Link>
                   </div>

@@ -65,7 +65,7 @@ export default function CourseDetailsPage() {
                 </div>
                 <div className="detail-actions">
                   <a className="detail-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-                  <Link className="detail-inquire" to="/?inquire=1">Free Demo class</Link>
+                  <Link className="detail-inquire" to="/?inquire=1">Free Demo Class</Link>
                 </div>
                 <p className="detail-schedule"><strong>{course.duration}</strong> · Live classes · Weekday + Weekend · Placement guidance</p>
               </div>
@@ -145,7 +145,7 @@ export default function CourseDetailsPage() {
               <div className="curriculum-actions">
                 <button className="curriculum-download" type="button" onClick={downloadSyllabus}>Download syllabus</button>
                 <a className="curriculum-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Get full syllabus on WhatsApp</a>
-                <Link className="curriculum-inquire" to="/?inquire=1">Free Demo class</Link>
+                <Link className="curriculum-inquire" to="/?inquire=1">Free Demo Class</Link>
               </div>
             </div>
 
